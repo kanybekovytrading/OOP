@@ -1,3 +1,4 @@
+import java.util.Arrays;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -5,37 +6,47 @@ import java.util.Scanner;
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     public static void main(String[] args) {
-        Person person1 = new Person();
-        person1.fio = "Ularbekov Shaamidin";
-        person1.age = 16;
-        person1.gender = "Male";
-        person1.nation = "Kyrgyz";
-        person1.profession = "Java developer";
-        person1.holostoi = true;
+        Scanner scanner = new Scanner(System.in);
+        Course course = new Course();
+       while (true){
+           getMenu();
+           int choice = scanner.nextInt();
+           switch (choice){
+               case 1:
+                   System.out.println("Курстун атын бер");
+                   String coruseName = scanner.next();
+                   System.out.println("инструктордун атын бер");
+                   String instName = scanner.next();
+                   course = new Course(coruseName, instName);
+                   System.out.println("курс кошулду");
+                   break;
+               case 2:
+                   System.out.println("студенттин аты");
+                   String stName = scanner.next();
+                   System.out.println("студенттин жашы");
+                   int age = scanner.nextInt();
+                   if(age <=16){
+                       System.out.println("Жашы 16 томон экен!");
+                       break;
+                   }
+                   Student student = new Student(stName, age);
+                   course.addNewStudent(student);
+                   System.out.println("Студент кошулду");
+                   break;
+               case 3:
+                   System.out.println(Arrays.toString(course.getStudents()));
+                   break;
+           }
+       }
 
-        System.out.println("FIO:" + person1.fio);
-        System.out.println("Age:" + person1.age);
-        System.out.println("Gender:" + person1.gender);
-        System.out.println("Nation:" + person1.nation);
-        System.out.println("Prof:" + person1.profession);
-        System.out.println("Holostoi:" + person1.holostoi);
+    }
 
-        System.out.println(person1.run());
-        System.out.println(person1.speak());
-        System.out.println(person1.getBirthDate());
-
-
-        Person person2 = new Person();
-        person2.fio = "Nurbekova Akylai";
-        System.out.println(person2.run());
-        System.out.println(person2.speak());
-//        System.out.println("FIO:" + person2.fio);
-//        System.out.println("Age:" + person2.age);
-//        System.out.println("Gender:" + person2.gender);
-//        System.out.println("Nation:" + person2.nation);
-//        System.out.println("Prof:" + person2.profession);
-//        System.out.println("Holostoi:" + person2.holostoi);
-
+    public static void getMenu(){
+        System.out.println("""
+                1. Добавить курс
+                2. Добавить студента на курс
+                3. получить всех студентов курса
+                """);
     }
 
 }
